@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VisalockReader</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">VR</span>
+        <span class="brand-name">VisalockReader</span>
+      </div>
+      <div class="topbar-right">
+        <div class="status" id="status">
+          <span class="dot" id="status-dot"></span>
+          <span id="status-text">Comprobando cerradura…</span>
+        </div>
+        <button id="btn-config-toggle" class="btn-icon-round" title="Configuración de la cerradura">⚙</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="config-card hidden" id="config-card">
+        <div class="history-header">
+          <h2>Configuración de la cerradura</h2>
+          <button id="btn-config-close" class="btn-clear">Cerrar</button>
+        </div>
+        <form id="config-form" class="config-form">
+          <label class="field">
+            <span class="field-label">IP del servidor</span>
+            <input type="text" id="cfg-ip" placeholder="192.168.0.50" required
+                   pattern="^(\d{1,3}\.){3}\d{1,3}$|^[0-9a-fA-F:]+$" />
+          </label>
+          <label class="field">
+            <span class="field-label">Puerto</span>
+            <input type="number" id="cfg-port" min="1" max="65535" placeholder="12345" required />
+          </label>
+          <label class="field field-narrow">
+            <span class="field-label">dd (destino)</span>
+            <input type="text" id="cfg-dest" maxlength="2" placeholder="01" required
+                   pattern="^[0-9A-Fa-f]{2}$" />
+          </label>
+          <label class="field field-narrow">
+            <span class="field-label">ss (origen)</span>
+            <input type="text" id="cfg-src" maxlength="2" placeholder="03" required
+                   pattern="^[0-9A-Fa-f]{2}$" />
+          </label>
+          <div class="config-actions">
+            <button type="submit" id="btn-config-save" class="btn-save">Guardar</button>
+            <span id="config-msg" class="config-msg"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="reader-card">
+        <p class="hint">Acerca una tarjeta a la cerradura y presiona el botón.</p>
+
+        <button id="btn-leer" class="btn-leer">
+          <span id="btn-icon" class="btn-icon">▸</span>
+          <span id="btn-label">Leer tarjeta</span>
+        </button>
+
+        <div id="error-box" class="error-box hidden"></div>
+
+        <div id="result-box" class="result-box hidden">
+          <div class="result-row highlight">
+            <span class="label">ID Ascensor (decimal)</span>
+            <span class="value" id="r-decimal">—</span>
+          </div>
+          <div class="result-row">
+            <span class="label">Huésped</span>
+            <span class="value" id="r-huesped">—</span>
+          </div>
+          <div class="result-row">
+            <span class="label">Habitación</span>
+            <span class="value" id="r-habitacion">—</span>
+          </div>
+          <div class="result-row muted">
+            <span class="label">UID crudo</span>
+            <span class="value mono" id="r-uid">—</span>
+          </div>
+          <div class="result-row muted">
+            <span class="label">Bloque central (hex)</span>
+            <span class="value mono" id="r-hexcentral">—</span>
+          </div>
+          <div class="result-row muted">
+            <span class="label">CardNumber (LE hex)</span>
+            <span class="value mono" id="r-cardnumber">—</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="history-card">
+        <div class="history-header">
+          <h2>Historial de esta sesión</h2>
+          <button id="btn-clear" class="btn-clear">Limpiar</button>
+        </div>
+        <ul id="history-list" class="history-list">
+          <li class="history-empty" id="history-empty">Sin lecturas todavía.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="footer-config">—</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
